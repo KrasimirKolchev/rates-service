@@ -27,7 +27,7 @@
         <skip.unit.tests>false</skip.unit.tests>
 
         <sonar.organization>krasimirkolchev</sonar.organization>
-        <sonar.projectKey>KrasimirKolchev_user-service</sonar.projectKey>
+        <sonar.projectKey>KrasimirKolchev_rates-service</sonar.projectKey>
         <sonar.coverage.jacoco.xmlReportPaths>
             target/site/jacoco-merged/jacoco.xml
         </sonar.coverage.jacoco.xmlReportPaths>
