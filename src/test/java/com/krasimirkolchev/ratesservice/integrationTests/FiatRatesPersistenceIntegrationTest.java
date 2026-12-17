@@ -79,7 +79,7 @@ class FiatRatesPersistenceIntegrationTest extends BaseIntegrationTest {
         assertThat(rates).filteredOn(rate ->
                         rate.getBase().equals(usdEurOld.getBase())
                                 && rate.getQuote().equals(usdEurOld.getQuote())
-                                && rate.getPrice().equals(usdEurOld.getPrice()))
+                                && (rate.getPrice().compareTo(usdEurOld.getPrice())) == 0)
                 .singleElement()
                 .extracting(FiatRatesModel::getCurrencyState)
                 .isEqualTo(CurrencyState.INACTIVE);
@@ -87,7 +87,7 @@ class FiatRatesPersistenceIntegrationTest extends BaseIntegrationTest {
         assertThat(rates).filteredOn(rate ->
                         rate.getBase().equals(usdGbpOld.getBase())
                                 && rate.getQuote().equals(usdGbpOld.getQuote())
-                                && rate.getPrice().equals(usdGbpOld.getPrice()))
+                                && (rate.getPrice().compareTo(usdGbpOld.getPrice())) == 0)
                 .singleElement()
                 .extracting(FiatRatesModel::getCurrencyState)
                 .isEqualTo(CurrencyState.INACTIVE);
@@ -95,7 +95,7 @@ class FiatRatesPersistenceIntegrationTest extends BaseIntegrationTest {
         assertThat(rates).filteredOn(rate ->
                         rate.getBase().equals(usdEurNew.getBase())
                                 && rate.getQuote().equals(usdEurNew.getQuote())
-                                && rate.getPrice().equals(usdEurNew.getRate()))
+                                && (rate.getPrice().compareTo(usdEurNew.getRate())) == 0)
                 .singleElement()
                 .extracting(FiatRatesModel::getCurrencyState)
                 .isEqualTo(CurrencyState.ACTIVE);
@@ -103,7 +103,7 @@ class FiatRatesPersistenceIntegrationTest extends BaseIntegrationTest {
         assertThat(rates).filteredOn(rate ->
                         rate.getBase().equals(usdGbpNew.getBase())
                                 && rate.getQuote().equals(usdGbpNew.getQuote())
-                                && rate.getPrice().equals(usdGbpNew.getRate()))
+                                && (rate.getPrice().compareTo(usdGbpNew.getRate())) == 0)
                 .singleElement()
                 .extracting(FiatRatesModel::getCurrencyState)
                 .isEqualTo(CurrencyState.ACTIVE);
