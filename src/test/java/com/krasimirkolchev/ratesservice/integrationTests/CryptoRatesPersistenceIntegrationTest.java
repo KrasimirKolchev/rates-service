@@ -12,7 +12,7 @@ import static com.krasimirkolchev.ratesservice.RatesTestsCommon.createCryptoRate
 import static com.krasimirkolchev.ratesservice.RatesTestsCommon.createRate;
 import static org.assertj.core.api.Assertions.assertThat;
 
-class CryptoRatesPersistenceTest extends BaseIntegrationTest {
+class CryptoRatesPersistenceIntegrationTest extends BaseIntegrationTest {
 
     @Test
     void findActive_shouldReturnActiveRate_whenFound() {
